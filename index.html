@@ -184,7 +184,7 @@
         .sim-phone-screen.theme-light { background: #f8f6f5; color: #18181b; }
         
         .sim-app-wrap {
-            padding: 24px 12px 64px;
+            padding: 24px 12px 74px;
             min-height: 100%;
         }
         
@@ -489,22 +489,22 @@
             color: #ffffff;
             border-color: var(--sim-accent);
         }
-        
-        /* Barra Inferior do Celular */
+        /* Barra Inferior do Celular (fixa na base da moldura do smartphone) */
         .sim-phonebar {
             position: absolute;
             bottom: 8px;
-            left: 12px;
-            right: 12px;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            background: rgba(24, 28, 30, 0.94);
+            left: 10px;
+            right: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: rgba(24, 28, 30, 0.96);
             color: #cbd5e1;
-            padding: 7px 6px;
+            padding: 8px 6px;
             display: flex;
             justify-content: space-around;
             border-radius: 14px;
             backdrop-filter: blur(10px);
-            z-index: 8;
+            z-index: 15;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
         }
         .sim-phonebar button { font-size: 9px; font-weight: 700; color: #94a3b8; }
         .sim-phonebar button.active { color: var(--sim-accent); }
@@ -815,7 +815,7 @@
             
             <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
                 <a href="#recursos" class="hover:text-brand-600 transition-colors">Biblioteca & Vídeos</a>
-                <a href="#pwa" class="hover:text-brand-600 transition-colors">App PWA</a>
+                <a href="#app-instalacao" class="hover:text-brand-600 transition-colors">App no Celular</a>
                 <a href="#comparativo" class="hover:text-brand-600 transition-colors">Comparativo</a>
                 <a href="#oferta" class="hover:text-brand-600 transition-colors">Licença Vitalícia</a>
             </nav>
@@ -838,15 +838,15 @@
                 <!-- Copywriting Esquerda -->
                 <div class="lg:col-span-6 text-left">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 font-bold text-[11px] sm:text-xs mb-5 uppercase tracking-wider">
-                        🏋️‍♂️ Licença Vitalícia • Zero Mensalidades
+                        🏋️‍♂️ Licença Vitalícia • Chega de Mensalidades!
                     </div>
                     
                     <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-900 leading-[1.1] mb-5 tracking-tight">
-                        O <span class="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">App & Sistema</span> de Treinos com a sua logo, suas cores e o seu nome.
+                        Transforme sua consultoria com o <span class="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">seu próprio App</span>, sua logo e sua marca.
                     </h1>
                     
                     <p class="text-base sm:text-lg text-slate-600 mb-6 font-normal leading-relaxed">
-                        Pare de pagar aluguel mensal. Tenha <strong class="font-bold text-slate-900">seu próprio app personalizado</strong> com biblioteca interativa, seus vídeos gravados, treinos em PDF, corrida com GPS e acompanhamento dos alunos em tempo real.
+                        Chega de pagar aluguel mensal em plataformas genéricas. Tenha <strong class="font-bold text-slate-900">seu próprio app personalizado</strong> com biblioteca interativa, seus vídeos gravados, treinos em PDF, corrida com GPS e acompanhamento dos alunos em tempo real.
                     </p>
 
                     <!-- Destaques Rápidos -->
@@ -861,17 +861,14 @@
                         </div>
                         <div class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 shadow-sm text-slate-700 col-span-2 sm:col-span-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
-                            R$ 99,90 Único
+                            Licença Vitalícia
                         </div>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                        <button onclick="openWhatsAppModal()" class="bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-sm sm:text-base py-4 px-6 rounded-2xl shadow-lg shadow-brand-500/25 hover:-translate-y-0.5 transition-all text-center">
-                            Adquirir por R$ 99,90 (Pagamento Único)
+                        <button onclick="openWhatsAppModal()" class="bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-sm sm:text-base py-4 px-7 rounded-2xl shadow-lg shadow-brand-500/25 hover:-translate-y-0.5 transition-all text-center">
+                            Garantir Minha Licença Vitalícia
                         </button>
-                        <a href="#recursos" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-sm py-4 px-6 rounded-2xl transition-all text-center">
-                            Ver Funcionalidades
-                        </a>
                     </div>
                 </div>
 
@@ -907,6 +904,7 @@
                         <div class="sim-phone" id="sim-phone">
                             <div class="sim-notch"></div>
                             <div class="sim-phone-screen theme-dark" id="sim-phone-screen" aria-live="polite"></div>
+                            <div class="sim-phonebar" id="sim-phonebar"></div>
                         </div>
 
                         <!-- Painel Web do Personal -->
@@ -1010,12 +1008,12 @@
         </div>
     </section>
 
-    <!-- SEÇÃO 3: INSTALAÇÃO PWA -->
-    <section id="pwa" class="py-16 sm:py-20 md:py-24 bg-slate-50 border-b border-slate-200 overflow-hidden relative">
+    <!-- SEÇÃO 3: INSTALAÇÃO DIRETA DO APP -->
+    <section id="app-instalacao" class="py-16 sm:py-20 md:py-24 bg-slate-50 border-b border-slate-200 overflow-hidden relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
                 <div class="text-left">
-                    <span class="text-xs text-brand-600 font-extrabold uppercase tracking-widest block mb-3">Tecnologia PWA • Sem Burocracia</span>
+                    <span class="text-xs text-brand-600 font-extrabold uppercase tracking-widest block mb-3">Instalação Rápida • Sem Burocracia</span>
                     <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-5">
                         Seu aluno instala o App na tela inicial com <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">apenas 1 clique.</span>
                     </h2>
@@ -1033,12 +1031,12 @@
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="text-brand-600 text-xl">⚡</span>
-                            <p class="text-sm text-slate-700"><strong>Leve e Instantâneo:</strong> Não ocupa memória pesada no aparelho e abre em tela cheia como um app nativo.</p>
+                            <p class="text-sm text-slate-700"><strong>Leve e Instantâneo:</strong> Não ocupa memória pesada no aparelho e abre em tela cheia.</p>
                         </li>
                     </ul>
                 </div>
                 
-                <!-- Ilustração Celular PWA -->
+                <!-- Ilustração Celular -->
                 <div class="relative flex justify-center items-center">
                     <div class="absolute w-72 h-72 bg-brand-400/20 rounded-full blur-3xl -z-10"></div>
                     
@@ -1256,7 +1254,17 @@
                         <span id="faq-icon-4" class="text-brand-600 font-black text-xl shrink-0">+</span>
                     </button>
                     <div id="faq-ans-4" class="hidden p-4 sm:p-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        O app utiliza tecnologia PWA. Basta enviar o link exclusivo pelo WhatsApp (há um botão pronto no seu painel) e o aluno instala direto na tela inicial do Android ou iPhone com a sua logo e o nome do seu app.
+                        Basta enviar o link exclusivo do seu app pelo WhatsApp (há um botão pronto no seu painel) e o aluno instala direto na tela inicial do Android ou iPhone com a sua logo e o nome da sua consultoria.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button class="w-full text-left p-4 sm:p-5 text-sm sm:text-base font-bold text-slate-900 flex justify-between items-center gap-3 hover:bg-slate-100 transition-colors" onclick="toggleFaq(5)">
+                        <span>Onde ficam salvos os dados e treinos? Tem custo de servidor?</span>
+                        <span id="faq-icon-5" class="text-brand-600 font-black text-xl shrink-0">+</span>
+                    </button>
+                    <div id="faq-ans-5" class="hidden p-4 sm:p-5 pt-0 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Utilizamos o banco de dados <strong>Firebase (do Google)</strong>, que possui plano gratuito, alta velocidade e segurança em nuvem para armazenar seus alunos, treinos e registros sem custos mensais de servidor.
                     </div>
                 </div>
             </div>
@@ -1264,8 +1272,8 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-slate-900 text-slate-400 py-10 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <footer class="bg-slate-900 text-slate-400 py-10 pb-20 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-9 h-9 rounded-xl bg-brand-500 text-slate-950 font-black flex items-center justify-center text-lg">
                     P
@@ -1276,14 +1284,17 @@
                 </div>
             </div>
 
-            <div class="text-center md:text-right">
-                <a href="https://wa.me/5593984351315" target="_blank" class="text-brand-400 hover:text-brand-300 font-semibold transition-colors">
-                    Suporte & Vendas WhatsApp: (93) 98435-1315
-                </a>
-                <p class="text-xs text-slate-500 mt-1">© 2026 PersonalSeuSoftware. Todos os direitos reservados.</p>
+            <div class="text-center sm:text-right">
+                <p class="text-xs text-slate-500">© 2026 PersonalSeuSoftware. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
+
+    <!-- BOTÃO DISCRETO FLUTUANTE NO CANTO INFERIOR DIREITO -->
+    <button onclick="openWhatsAppModal()" class="fixed bottom-4 right-4 z-40 bg-brand-600/95 hover:bg-brand-600 backdrop-blur-md text-white text-xs font-extrabold py-2.5 px-4 rounded-full shadow-lg shadow-slate-900/20 border border-white/15 flex items-center gap-1.5 hover:scale-105 transition-all">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span>Quero o Meu!</span>
+    </button>
 
     <!-- JAVASCRIPT DO SIMULADOR INTERATIVO -->
     <script>
@@ -1467,8 +1478,8 @@
                         </button>
                         ${toastHtml}
                     </div>
-                    ${renderPhoneBar('home')}
                 `;
+                updatePhoneBar('home');
                 simCaption.textContent = 'Toque em "Meu treino", "Run", "Histórico", "Recordes" ou alterne claro/escuro (☀️/🌙).';
             } else if (simStudentPage === 'workout') {
                 const brand = getBrandName();
@@ -1562,8 +1573,8 @@
                         ${toastHtml}
                     </div>
                     ${modalHtml}
-                    ${renderPhoneBar('workout')}
                 `;
+                updatePhoneBar('workout');
                 simCaption.textContent = 'Marque os exercícios feitos, clique em "Carga" para editar o peso ou clique em "Finalizar e Registrar Treino".';
             } else if (simStudentPage === 'history') {
                 simPhoneScreen.innerHTML = `
@@ -1592,8 +1603,8 @@
                             <span class="text-[9px] opacity-75">45min · 6 de dez. · 5/5 exercícios</span>
                         </div>
                     </div>
-                    ${renderPhoneBar('history')}
                 `;
+                updatePhoneBar('history');
             } else if (simStudentPage === 'records') {
                 simPhoneScreen.innerHTML = `
                     <div class="sim-app-wrap">
@@ -1616,8 +1627,8 @@
                             </div>
                         `).join('')}
                     </div>
-                    ${renderPhoneBar('records')}
                 `;
+                updatePhoneBar('records');
             } else if (simStudentPage === 'rooms') {
                 simPhoneScreen.innerHTML = `
                     <div class="sim-app-wrap">
@@ -1637,8 +1648,8 @@
                             <span class="text-[9px] opacity-75">Turma do Personal · Ranking ativo</span>
                         </div>
                     </div>
-                    ${renderPhoneBar('rooms')}
                 `;
+                updatePhoneBar('rooms');
             } else {
                 const isRun = simStudentPage === 'run';
                 const isBike = simStudentPage === 'bike';
@@ -1663,19 +1674,19 @@
                         </div>
                         ${toastHtml}
                     </div>
-                    ${renderPhoneBar('home')}
                 `;
+                updatePhoneBar('home');
             }
         }
 
-        function renderPhoneBar(activeTab) {
-            return `
-                <div class="sim-phonebar">
-                    <button type="button" class="${activeTab === 'home' ? 'active' : ''}" data-student="home">⌂ Início</button>
-                    <button type="button" class="${activeTab === 'workout' ? 'active' : ''}" data-student="workout">🏋️ Treino</button>
-                    <button type="button" class="${activeTab === 'history' ? 'active' : ''}" data-student="history">📅 Histórico</button>
-                    <button type="button" class="${activeTab === 'rooms' ? 'active' : ''}" data-student="rooms">🏆 Turmas</button>
-                </div>
+        function updatePhoneBar(activeTab) {
+            const bar = document.getElementById('sim-phonebar');
+            if (!bar) return;
+            bar.innerHTML = `
+                <button type="button" class="${activeTab === 'home' ? 'active' : ''}" data-student="home">⌂ Início</button>
+                <button type="button" class="${activeTab === 'workout' ? 'active' : ''}" data-student="workout">🏋️ Treino</button>
+                <button type="button" class="${activeTab === 'history' ? 'active' : ''}" data-student="history">📅 Histórico</button>
+                <button type="button" class="${activeTab === 'rooms' ? 'active' : ''}" data-student="rooms">🏆 Turmas</button>
             `;
         }
 
@@ -1868,7 +1879,7 @@
                 `;
             } else if (simPersonalPage === 'Enviar o app') {
                 ws.innerHTML = `
-                    <h3 class="sim-ws-title">Enviar o App (PWA)</h3>
+                    <h3 class="sim-ws-title">Enviar o App</h3>
                     <div class="sim-d-card">
                         <span class="text-[9px] uppercase font-bold text-slate-400">Link exclusivo do seu aplicativo</span>
                         <div class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 my-2 font-mono text-[10px]" style="color:var(--sim-accent)">
