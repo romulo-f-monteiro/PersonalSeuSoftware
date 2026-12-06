@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Software Próprio para Personal Trainer | Sem Mensalidades - PersonalSeuSoftware</title>
+    <meta name="description" content="Tenha o seu próprio Software e App para Personal Trainer personalizado com sua logo, cores e nome. Prescrição de treinos com biblioteca interativa, vídeos próprios, PDF, GPS e ranking. Pagamento único de R$ 99,90!">
+    <meta name="keywords" content="Software para Personal Trainer, App para Personal Trainer, Sistema de Treinos Personalizado, App White Label Personal, Prescrição de Treinos PDF, Aplicativo de Treino sem Mensalidade">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PersonalSeuSoftware - Seu Próprio App e Sistema para Personal sem Mensalidades">
+    <meta property="og:description" content="Pare de pagar mensalidades. Tenha seu próprio app de treinos e monitoramento para alunos, personalizado com sua logo e cores por R$ 99,90 único.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            400: '#2dd4bf',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        darkbg: '#0f1314',
+                        darkcard: '#161b1d'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        
+        /* Simulador White Label - Escopo Isolado */
+        #simulador {
+            --sim-accent: #10b981;
+            --sim-soft: rgba(16, 185, 129, 0.14);
+            --sim-dark: #059669;
+            width: 100%;
+            max-width: 100%;
+        }
+        #simulador button { cursor: pointer; }
+        #simulador button:focus-visible, #simulador input:focus-visible {
+            outline: 2px solid var(--sim-accent);
+            outline-offset: 2px;
+        }
+        
+        .sim-colors, .sim-switch {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .sim-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 100%;
+            background: var(--swatch);
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .sim-swatch:hover { transform: scale(1.12); }
+        .sim-swatch.active {
+            box-shadow: 0 0 0 2.5px var(--sim-accent), 0 4px 10px rgba(0,0,0,0.15);
+            transform: scale(1.08);
+        }
+        
+        .sim-switch {
+            margin-top: 16px;
+            gap: 6px;
+            background: #e2e8f0;
+            padding: 5px;
+            border-radius: 14px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .sim-switch button {
+            padding: 9px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            border-radius: 10px;
+            color: #475569;
+            transition: all .2s;
+        }
+        .sim-switch button.active {
+            color: #0f172a;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+        }
+        
+        .sim-name-label {
+            font-size: 10px;
+            letter-spacing: .05em;
+            font-weight: 700;
+            color: #64748b;
+            display: block;
+            margin: 12px 0 4px;
+            text-transform: uppercase;
+        }
+        .sim-name {
+            width: min(260px, 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            color: #0f172a;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        
+        .sim-device-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            min-height: 520px;
+            align-items: flex-start;
+            margin-top: 16px;
+        }
+        
+        /* Smartphone Frame (Baseado nas imagens reais do App do Aluno) */
+        .sim-phone {
+            width: 288px;
+            height: 550px;
+            flex-shrink: 0;
+            border: 9px solid #181c1e;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.32);
+            background: #181c1e;
+            position: relative;
+            overflow: hidden;
+        }
+        .sim-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 18px;
+            width: 100px;
+            background: #181c1e;
+            border-radius: 0 0 14px 14px;
+            z-index: 10;
+        }
+        .sim-phone-screen {
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: none;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .sim-phone-screen::-webkit-scrollbar { display: none; }
+        
+        /* Tema Dark / Light dentro do Celular */
+        .sim-phone-screen.theme-dark { background: #121516; color: #f1f5f9; }
+        .sim-phone-screen.theme-light { background: #f8f6f5; color: #18181b; }
+        
+        .sim-app-wrap {
+            padding: 24px 12px 64px;
+            min-height: 100%;
+        }
+        
+        .sim-app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .sim-app-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sim-app-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--sim-soft);
+            color: var(--sim-accent);
+            border: 1.5px solid var(--sim-accent);
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .sim-app-greet { font-size: 11px; opacity: 0.85; font-weight: 500; }
+        .sim-app-brand-badge {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--sim-accent);
+            display: block;
+            line-height: 1.1;
+        }
+        .sim-app-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sim-icon-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            background: rgba(148, 163, 184, 0.14);
+        }
+        
+        .sim-hero-title {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 14px;
+        }
+        
+        /* Cards Run & Bike iguais às prints */
+        .sim-activity-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-bottom: 10px;
+        }
+        .sim-card-run {
+            background: linear-gradient(145deg, #f04e23, #d93814);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 12px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(240, 78, 35, 0.25);
+            transition: transform 0.2s;
+        }
+        .sim-card-bike {
+            background: linear-gradient(145deg, #1d8cf8, #0b6bcb);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 12px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(29, 140, 248, 0.25);
+            transition: transform 0.2s;
+        }
+        .sim-card-run:hover, .sim-card-bike:hover { transform: translateY(-2px); }
+        .sim-act-icon-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.22);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+        .sim-act-title { font-size: 16px; font-weight: 800; display: block; line-height: 1.1; }
+        .sim-act-sub { font-size: 9px; opacity: 0.9; display: block; margin-top: 2px; line-height: 1.2; }
+        
+        /* Banners horizontais do App */
+        .sim-banner-soft {
+            width: 100%;
+            border-radius: 16px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 9px;
+            text-align: left;
+            margin-bottom: 9px;
+            background: var(--sim-soft);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            transition: transform 0.2s;
+        }
+        .sim-banner-accent {
+            width: 100%;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 9px;
+            text-align: left;
+            margin-bottom: 11px;
+            background: var(--sim-accent);
+            color: #ffffff;
+            box-shadow: 0 8px 18px var(--sim-soft);
+            transition: transform 0.2s;
+        }
+        .sim-banner-soft:hover, .sim-banner-accent:hover { transform: translateY(-2px); }
+        .sim-banner-ico {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .sim-banner-soft .sim-banner-ico { background: var(--sim-soft); color: var(--sim-accent); }
+        .sim-banner-accent .sim-banner-ico { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+        
+        /* Card "Esta semana" */
+        .sim-week-card {
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .theme-dark .sim-week-card, .theme-dark .sim-mini-tile, .theme-dark .sim-detail-box {
+            background: #1b2022;
+        }
+        .theme-light .sim-week-card, .theme-light .sim-mini-tile, .theme-light .sim-detail-box {
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .sim-week-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .sim-week-metrics small { font-size: 8px; opacity: 0.65; display: block; text-transform: uppercase; font-weight: 700; }
+        .sim-week-metrics strong { font-size: 14px; font-weight: 800; }
+        
+        .sim-bottom-tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .sim-mini-tile {
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        
+        /* Barra Inferior do Celular */
+        .sim-phonebar {
+            position: absolute;
+            bottom: 8px;
+            left: 12px;
+            right: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(24, 28, 30, 0.92);
+            color: #cbd5e1;
+            padding: 7px 6px;
+            display: flex;
+            justify-content: space-around;
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            z-index: 8;
+        }
+        .sim-phonebar button { font-size: 9px; font-weight: 700; color: #94a3b8; }
+        .sim-phonebar button.active { color: var(--sim-accent); }
+        
+        /* Desktop Frame (Baseado nas imagens reais do Painel do Personal) */
+        .sim-desktop {
+            width: 100%;
+            max-width: 630px;
+            height: 550px;
+            background: #111516;
+            color: #f1f5f9;
+            border-radius: 18px;
+            box-shadow: 0 25px 55px rgba(15, 23, 42, 0.28);
+            overflow: hidden;
+            border: 1px solid #262e30;
+            text-align: left;
+        }
+        .sim-desktop-top {
+            height: 36px;
+            background: #171c1e;
+            border-bottom: 1px solid #242b2d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            font-size: 10px;
+            color: #94a3b8;
+        }
+        .sim-desktop-body {
+            height: calc(100% - 36px);
+            display: grid;
+            grid-template-columns: 165px minmax(0, 1fr);
+        }
+        .sim-sidebar {
+            background: #15191b;
+            border-right: 1px solid #232a2c;
+            padding: 12px 8px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        .sim-brand-sub {
+            font-size: 8px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--sim-accent);
+            font-weight: 800;
+            margin: 0 6px 2px;
+        }
+        .sim-sidebar h3 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 6px 14px;
+            line-height: 1.2;
+        }
+        .sim-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+            text-align: left;
+            padding: 8px 9px;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 2px;
+            transition: all 0.15s;
+        }
+        .sim-nav-item:hover { background: rgba(255,255,255,0.05); color: #f8fafc; }
+        .sim-nav-item.active {
+            background: var(--sim-soft);
+            color: var(--sim-accent);
+            font-weight: 800;
+        }
+        .sim-nav-title {
+            font-size: 8px;
+            text-transform: uppercase;
+            color: #64748b;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            margin: 12px 8px 6px;
+        }
+        .sim-turma-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9px;
+            padding: 5px 8px;
+            border-radius: 7px;
+            color: #cbd5e1;
+        }
+        
+        .sim-workspace {
+            padding: 14px 14px 20px;
+            overflow-y: auto;
+            min-width: 0;
+            background: #101415;
+        }
+        .sim-workspace::-webkit-scrollbar { width: 5px; }
+        .sim-workspace::-webkit-scrollbar-thumb { background: #2a3235; border-radius: 4px; }
+        
+        .sim-ws-greet { font-size: 10px; color: #94a3b8; }
+        .sim-ws-title { font-size: 18px; font-weight: 800; color: #ffffff; margin-bottom: 12px; line-height: 1.2; }
+        
+        .sim-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+        .sim-kpi {
+            background: #171c1e;
+            border: 1px solid #232a2c;
+            border-radius: 12px;
+            padding: 9px 8px;
+        }
+        .sim-kpi span { font-size: 8px; text-transform: uppercase; color: #94a3b8; font-weight: 700; display: block; }
+        .sim-kpi strong { font-size: 15px; font-weight: 800; color: #ffffff; display: block; margin: 2px 0; }
+        .sim-kpi small { font-size: 8px; color: var(--sim-accent); display: block; }
+        
+        .sim-d-card {
+            background: #171c1e;
+            border: 1px solid #232a2c;
+            border-radius: 13px;
+            padding: 11px;
+            margin-bottom: 9px;
+        }
+        .sim-d-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+        .sim-d-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 0;
+            border-top: 1px solid #22292b;
+            font-size: 10px;
+            color: #cbd5e1;
+        }
+        .sim-d-row:first-of-type { border-top: 0; }
+        .sim-badge {
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-size: 8px;
+            font-weight: 800;
+            background: var(--sim-soft);
+            color: var(--sim-accent);
+            white-space: nowrap;
+        }
+        .sim-btn-primary {
+            background: var(--sim-accent);
+            color: #0b1412;
+            font-weight: 800;
+            font-size: 9px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .sim-btn-outline {
+            background: #1e2527;
+            border: 1px solid #2e373a;
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 9px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Gráfico de barras simulado */
+        .sim-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 75px;
+            gap: 8px;
+            padding: 10px 6px 4px;
+            border-bottom: 1px solid #262e30;
+        }
+        .sim-bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .sim-bar-fill {
+            width: 100%;
+            max-width: 24px;
+            border-radius: 5px 5px 0 0;
+            background: #f04e23;
+            transition: height 0.3s;
+        }
+        .sim-bar-col span { font-size: 8px; color: #94a3b8; }
+        
+        /* Grid de biblioteca de exercícios */
+        .sim-lib-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            margin-top: 8px;
+        }
+        .sim-lib-item {
+            background: #1d2326;
+            border: 1px solid #2b3438;
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sim-lib-thumb {
+            height: 46px;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            position: relative;
+        }
+        .sim-lib-tag {
+            position: absolute;
+            bottom: 3px;
+            right: 4px;
+            background: #0f172a;
+            color: #fff;
+            font-size: 7px;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .sim-toast {
+            margin-top: 8px;
+            background: var(--sim-soft);
+            border: 1px solid var(--sim-accent);
+            color: var(--sim-accent);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+        .sim-caption {
+            font-size: 11px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 12px;
+            max-width: 380px;
+            line-height: 1.5;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 640px) {
+            .sim-desktop-body { grid-template-columns: 122px minmax(0, 1fr); }
+            .sim-desktop { height: 520px; }
+            .sim-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @keyframes pwaBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .pwa-pulse { animation: pwaBounce 2.2s infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="sticky top-0 z-50 backdrop-blur-lg bg-white/85 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="shrink-0">
+                    <svg class="w-11 h-11" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="8" width="84" height="84" rx="22" fill="#0f172a"/>
+                        <circle cx="50" cy="50" r="32" stroke="url(#personalGrad)" stroke-width="7" stroke-linecap="round"/>
+                        <text x="50%" y="62%" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">P</text>
+                        <defs>
+                            <linearGradient id="personalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981" />
+                                <stop offset="50%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#f97316" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-slate-900 font-black text-xl tracking-tight block leading-none">PersonalSeuSoftware</span>
+                    <span class="text-[11px] font-semibold text-brand-600 tracking-wide">Ecossistema White Label</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#recursos" class="hover:text-brand-600 transition-colors">Biblioteca & Vídeos</a>
+                <a href="#pwa" class="hover:text-brand-600 transition-colors">App PWA</a>
+                <a href="#comparativo" class="hover:text-brand-600 transition-colors">Comparativo</a>
+                <a href="#oferta" class="hover:text-brand-600 transition-colors">Licença Vitalícia</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button onclick="openWhatsAppModal()" class="bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold py-2.5 px-5 rounded-xl transition-all shadow-lg shadow-brand-500/25">
+                    Quero o Meu!
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO 1: HERO + SIMULADOR INTERATIVO -->
+    <section class="relative pt-10 pb-20 md:py-20 overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100/70">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-500/10 via-transparent to-transparent pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Copywriting Esquerda -->
+                <div class="lg:col-span-6 text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 font-bold text-xs mb-6 uppercase tracking-wider">
+                        🏋️‍♂️ Licença Vitalícia • Zero Mensalidades
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black text-slate-900 leading-[1.08] mb-6 tracking-tight">
+                        O <span class="bg-gradient-to-r from-brand-600 to-emerald-500 bg-clip-text text-transparent">App & Sistema</span> de Treinos com a sua logo, suas cores e o seu nome.
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 mb-7 font-normal leading-relaxed">
+                        Pare de pagar aluguel mensal em plataformas genéricas. Tenha o <strong class="font-bold text-slate-900">seu próprio aplicativo personalizado</strong> para prescrever treinos com biblioteca interativa, subir seus próprios vídeos, exportar em PDF e acompanhar corridas, pedais e rankings dos seus alunos.
+                    </p>
+
+                    <!-- Destaques Rápidos -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 mb-8 text-xs sm:text-sm font-semibold">
+                        <div class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 shadow-sm text-slate-700">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 shrink-0"></span>
+                            Sua Logo & Nome
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 shadow-sm text-slate-700">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                            Treino em PDF & App
+                        </div>
+                        <div class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 shadow-sm text-slate-700 col-span-2 sm:col-span-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+                            R$ 99,90 Único
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <button onclick="openWhatsAppModal()" class="bg-brand-500 hover:bg-brand-600 text-white font-extrabold text-base py-4 px-7 rounded-2xl shadow-lg shadow-brand-500/25 hover:-translate-y-0.5 transition-all text-center">
+                            Adquirir por R$ 99,90 (Pagamento Único)
+                        </button>
+                        <a href="#recursos" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-sm py-4 px-6 rounded-2xl transition-all text-center">
+                            Ver Funcionalidades
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Simulador Interativo (App do Aluno + Painel do Personal) -->
+                <div class="lg:col-span-6 flex flex-col items-center w-full" id="simulador">
+                    <div class="text-center mb-3 w-full">
+                        <span class="text-[11px] font-extrabold text-brand-600 uppercase tracking-widest block mb-1">Teste ao vivo agora</span>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-3">Personalize a cor e o nome do seu app para ver como fica:</p>
+                        
+                        <!-- Seletor de Cores -->
+                        <div class="sim-colors" role="group" aria-label="Escolha a cor do aplicativo">
+                            <button type="button" class="sim-swatch active" style="--swatch:#10b981" data-color="#10b981" aria-label="Verde Esmeralda" aria-pressed="true"></button>
+                            <button type="button" class="sim-swatch" style="--swatch:#e11d48" data-color="#e11d48" aria-label="Vermelho Carmesim" aria-pressed="false"></button>
+                            <button type="button" class="sim-swatch" style="--swatch:#f97316" data-color="#f97316" aria-label="Laranja Energia" aria-pressed="false"></button>
+                            <button type="button" class="sim-swatch" style="--swatch:#2563eb" data-color="#2563eb" aria-label="Azul Performance" aria-pressed="false"></button>
+                            <button type="button" class="sim-swatch" style="--swatch:#8b5cf6" data-color="#8b5cf6" aria-label="Roxo Studio" aria-pressed="false"></button>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1.5 font-medium">Você poderá configurar com <strong class="text-slate-700">sua logo oficial</strong> e qualquer cor da sua identidade.</p>
+                        
+                        <!-- Alternador Aluno / Personal -->
+                        <div class="sim-switch" role="group" aria-label="Alternar visualização">
+                            <button type="button" data-mode="student" class="active" aria-pressed="true">📱 App do Aluno</button>
+                            <button type="button" data-mode="personal" aria-pressed="false">💻 Painel do Personal</button>
+                        </div>
+                        
+                        <label class="sim-name-label" for="sim-prof-name">Nome do seu App / Consultoria</label>
+                        <input id="sim-prof-name" class="sim-name" maxlength="28" value="Monteiro Fitness" placeholder="Ex: Studio Silva Personal">
+                    </div>
+
+                    <!-- Área dos Dispositivos -->
+                    <div class="sim-device-wrap" id="sim-device-wrap">
+                        <!-- Celular do Aluno -->
+                        <div class="sim-phone" id="sim-phone">
+                            <div class="sim-notch"></div>
+                            <div class="sim-phone-screen theme-dark" id="sim-phone-screen" aria-live="polite"></div>
+                        </div>
+
+                        <!-- Painel Web do Personal -->
+                        <div class="sim-desktop hidden" id="sim-desktop">
+                            <div class="sim-desktop-top">
+                                <span><strong class="sim-prof-text text-white">Monteiro Fitness</strong> • Painel do Treinador</span>
+                                <span class="text-[9px] text-emerald-400 font-bold">● Online</span>
+                            </div>
+                            <div class="sim-desktop-body">
+                                <aside class="sim-sidebar" id="sim-sidebar" aria-label="Menu do Personal"></aside>
+                                <main class="sim-workspace" id="sim-workspace" aria-live="polite"></main>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="sim-caption" id="sim-caption">Toque nos cards de Run, Bike, Meu Treino, Histórico ou alterne o tema claro/escuro (☀️/🌙) no topo do celular.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: BIBLIOTECA INTERATIVA, VÍDEOS PRÓPRIOS & PDF -->
+    <section id="recursos" class="py-20 md:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs text-brand-600 font-extrabold tracking-widest uppercase block mb-2">Prescrição Completa e Moderna</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                    Tudo que você precisa para prescrever treinos de alto nível
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-3">
+                    Combine exercícios ilustrados interativos, seus próprios vídeos gravados, monitoramento cardiovascular e exportação em PDF em um único lugar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1: Biblioteca Interativa -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5 font-bold">
+                        🦾
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Biblioteca com Imagens Interativas</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Centenas de exercícios cadastrados com ilustrações anatômicas destacando a musculatura trabalhada, filtrados por grupo muscular e equipamento.
+                    </p>
+                </div>
+
+                <!-- Card 2: Vídeos Personalizados do Personal -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-5 font-bold">
+                        🎥
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Seus Próprios Vídeos Gravados</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Grave sua própria execução ou suba vídeos personalizados na aba <strong>"Meus exercícios"</strong> para ensinar movimentos específicos com a sua didática.
+                    </p>
+                </div>
+
+                <!-- Card 3: Exportação em PDF -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mb-5 font-bold">
+                        📄
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Treino em PDF com 1 Clique</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Além do acesso direto pelo aplicativo, gere e baixe a ficha de treino completa em <strong>PDF personalizado</strong> com séries, repetições, carga e descanso.
+                    </p>
+                </div>
+
+                <!-- Card 4: Run, Bike & Atividade Livre -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl mb-5 font-bold">
+                        🏃‍♂️
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Corrida, Bike, Passos e GPS</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        O aluno registra corridas, caminhadas, pedaladas e atividades livres (yoga, natação, funcional), acompanhando distância, tempo, pace e recordes pessoais.
+                    </p>
+                </div>
+
+                <!-- Card 5: Turmas, Ranking e Desafios -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-5 font-bold">
+                        🏆
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Turmas, Ranking & Desafios</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Crie turmas com código de convite exclusivo, lance desafios (ex: 30 km semanais) e engaje seus alunos com pódio em tempo real e chat em grupo.
+                    </p>
+                </div>
+
+                <!-- Card 6: Painel de Gestão & Retenção -->
+                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-5 font-bold">
+                        📊
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Alerta de Alunos Inativos</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Saiba exatamente quem treinou na semana, a percepção de esforço de cada sessão e receba alertas automáticos na seção <strong>"Precisam de atenção"</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: INSTALAÇÃO PWA -->
+    <section id="pwa" class="py-20 md:py-24 bg-slate-50 border-b border-slate-200 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+                <div class="text-left">
+                    <span class="text-xs text-brand-600 font-extrabold uppercase tracking-widest block mb-3">Tecnologia PWA • Sem Burocracia</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-6">
+                        Seu aluno instala o App na tela inicial com <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">apenas 1 clique.</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 mb-6 leading-relaxed">
+                        Dentro do seu painel existe a aba <strong>"Enviar o app"</strong> com o seu link exclusivo e botão de envio direto para o WhatsApp do aluno. Sem precisar pagar taxas anuais de Apple Store ou Google Play!
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-600 text-xl">📲</span>
+                            <p class="text-sm text-slate-700"><strong>Ícone com a SUA LOGO no celular:</strong> O app fica instalado na tela inicial do Android e iPhone com o ícone da sua marca.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-600 text-xl">🌓</span>
+                            <p class="text-sm text-slate-700"><strong>Modo Escuro e Modo Claro:</strong> O aluno alterna o visual do app a qualquer momento com um toque.</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-brand-600 text-xl">⚡</span>
+                            <p class="text-sm text-slate-700"><strong>Leve e Instantâneo:</strong> Não ocupa memória pesada no aparelho e abre em tela cheia como um app nativo.</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Ilustração Celular PWA -->
+                <div class="relative flex justify-center items-center">
+                    <div class="absolute w-80 h-80 bg-brand-400/20 rounded-full blur-3xl -z-10"></div>
+                    
+                    <div class="w-64 h-[490px] bg-slate-900 rounded-[2.5rem] border-[10px] border-slate-900 relative shadow-2xl overflow-hidden flex flex-col">
+                        <div class="absolute top-0 inset-x-0 h-5 bg-slate-900 rounded-b-2xl z-20 w-28 mx-auto"></div>
+                        <div class="flex-1 bg-slate-100 w-full relative overflow-hidden">
+                            <!-- Ícones fictícios da tela do celular -->
+                            <div class="grid grid-cols-4 gap-3.5 p-5 pt-11 relative z-10 opacity-75">
+                                <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center text-white text-base shadow-sm">💬</div>
+                                <div class="w-10 h-10 bg-rose-500 rounded-xl flex items-center justify-center text-white text-base shadow-sm">▶️</div>
+                                <div class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center text-white text-base shadow-sm">📷</div>
+                                <div class="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center text-white text-base shadow-sm">🎵</div>
+                            </div>
+                            
+                            <!-- Ícone do App do Personal Instalado -->
+                            <div class="absolute bottom-40 inset-x-0 flex justify-center z-20 w-full px-4">
+                                <div class="pwa-pulse flex flex-col items-center">
+                                    <div id="pwa-app-icon" class="w-14 h-14 bg-brand-500 rounded-2xl shadow-xl flex items-center justify-center border-2 border-white mx-auto">
+                                        <span class="text-white font-black text-xl">🏋️</span>
+                                    </div>
+                                    <span id="pwa-app-name" class="text-[10px] font-extrabold text-slate-900 mt-2 bg-white/90 px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap overflow-hidden text-ellipsis max-w-full text-center">Monteiro Fitness</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Banner de Instalação PWA -->
+                            <div class="absolute bottom-0 inset-x-0 bg-white p-4 rounded-t-3xl shadow-[0_-10px_25px_rgba(0,0,0,0.12)] z-30">
+                                <div class="w-9 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+                                <div class="flex items-center gap-3 mb-3.5">
+                                    <div class="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center shrink-0 text-white font-bold">
+                                        🏋️
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-slate-900">Instalar Aplicativo</h4>
+                                        <p class="text-[9px] text-slate-500">Acesse seus treinos direto da tela inicial.</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openWhatsAppModal()" class="w-full bg-brand-500 hover:bg-brand-600 text-white text-[11px] font-extrabold py-2.5 rounded-xl transition-colors">
+                                    Adicionar à Tela de Início
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: TABELA COMPARATIVA -->
+    <section id="comparativo" class="py-20 md:py-24 bg-white border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs text-brand-600 font-extrabold tracking-widest uppercase block mb-2">Comparativo Direto</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                    Por que o PersonalSeuSoftware é a escolha mais inteligente?
+                </h2>
+                <p class="text-sm text-slate-600 mt-2">Veja a diferença entre ser dono da sua ferramenta ou pagar mensalidades para sempre.</p>
+            </div>
+
+            <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50">
+                            <th class="p-4 md:p-6 text-xs md:text-sm font-extrabold text-slate-900">Recursos e Vantagens</th>
+                            <th class="p-4 md:p-6 text-xs md:text-sm font-extrabold text-brand-700 bg-brand-50 border-x border-brand-100">PersonalSeuSoftware</th>
+                            <th class="p-4 md:p-6 text-xs md:text-sm font-bold text-slate-600">Apps por Assinatura</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-xs md:text-sm">
+                        <tr>
+                            <td class="p-4 md:p-6 text-slate-700 font-medium">Mensalidade</td>
+                            <td class="p-4 md:p-6 text-brand-700 font-extrabold bg-brand-50/70 border-x border-brand-100">✅ R$ 0,00 (Nunca mais paga)</td>
+                            <td class="p-4 md:p-6 text-rose-600 font-semibold">⚠️ R$ 69 a R$ 149 / mês</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 text-slate-700 font-medium">Sua Logo e Nome do App</td>
+                            <td class="p-4 md:p-6 text-brand-700 font-bold bg-brand-50/70 border-x border-brand-100">✔ 100% Personalizado</td>
+                            <td class="p-4 md:p-6 text-slate-500">❌ Marca da empresa dona do app</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 text-slate-700 font-medium">Biblioteca + Seus Próprios Vídeos</td>
+                            <td class="p-4 md:p-6 text-brand-700 font-bold bg-brand-50/70 border-x border-brand-100">✔ Imagens interativas + vídeos próprios</td>
+                            <td class="p-4 md:p-6 text-slate-500">⚠️ Limitado em planos básicos</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 text-slate-700 font-medium">Exportação de Treino em PDF</td>
+                            <td class="p-4 md:p-6 text-brand-700 font-bold bg-brand-50/70 border-x border-brand-100">✔ Incluso</td>
+                            <td class="p-4 md:p-6 text-slate-500">⚠️ Nem todos oferecem</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 text-slate-700 font-medium">Run, Bike, Ranking e Desafios</td>
+                            <td class="p-4 md:p-6 text-brand-700 font-bold bg-brand-50/70 border-x border-brand-100">✔ Gamificação completa</td>
+                            <td class="p-4 md:p-6 text-slate-500">❌ Apenas ficha simples</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 md:p-6 text-slate-700 font-medium">Investimento</td>
+                            <td class="p-4 md:p-6 text-brand-700 font-extrabold bg-brand-50/70 border-x border-brand-100">⚡ R$ 99,90 Pagamento Único</td>
+                            <td class="p-4 md:p-6 text-slate-500">❌ Custo infinito todos os anos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: ECONOMIA REAL + OFERTA VITALÍCIA R$ 99,90 -->
+    <section id="oferta" class="py-20 md:py-24 bg-slate-50 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-[32px] p-8 md:p-14 relative overflow-hidden shadow-2xl border border-slate-800">
+                <div class="absolute -right-24 -top-24 w-80 h-80 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 text-left">
+                        <span class="inline-block px-3.5 py-1 bg-brand-500/20 text-brand-400 border border-brand-500/30 rounded-full text-xs font-extrabold uppercase tracking-widest mb-5">
+                            🔥 Oferta de Lançamento • Licença Vitalícia
+                        </span>
+                        <h3 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-5 leading-tight">
+                            Tenha o seu próprio App sem <span class="text-brand-400">nunca mais pagar mensalidade.</span>
+                        </h3>
+                        <p class="text-slate-300 text-base leading-relaxed mb-6">
+                            Enquanto outros aplicativos cobram em média <strong class="text-white">R$ 89,00 por mês</strong> (mais de <span class="text-rose-400 font-bold">R$ 1.068,00 por ano</span>), aqui você garante o seu sistema completo com sua logo, suas cores e seu nome por um <strong class="text-brand-400">pagamento único de R$ 99,90</strong>.
+                        </p>
+                        
+                        <div class="space-y-2.5 text-sm text-slate-200">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-brand-400 font-bold">✓</span>
+                                <span>Personalizado com sua logo, nome e paleta de cores</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-brand-400 font-bold">✓</span>
+                                <span>Biblioteca interativa + upload dos seus vídeos personalizados</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-brand-400 font-bold">✓</span>
+                                <span>Prescrição no App + Exportação em PDF + App PWA instalável</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-brand-400 font-bold">✓</span>
+                                <span>Sem limites de alunos e zero taxas mensais</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Box de Preço -->
+                    <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-7 sm:p-8 text-center shadow-xl">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Outros apps (1 ano de uso)</span>
+                        <span class="text-xl font-extrabold text-rose-500 line-through block mb-5">R$ 1.068,00 / ano</span>
+                        
+                        <div class="border-t border-slate-100 pt-5">
+                            <span class="inline-block px-3 py-1 bg-brand-50 text-brand-700 rounded-full text-[11px] font-extrabold uppercase tracking-wider mb-3">
+                                💎 Sua Licença Vitalícia
+                            </span>
+                            <span class="text-xs text-slate-500 font-bold block uppercase">Pagamento Único de:</span>
+                            <div class="my-2 flex items-baseline justify-center gap-1 text-brand-600">
+                                <span class="text-2xl font-extrabold">R$</span>
+                                <span class="text-6xl font-black tracking-tight">99</span>
+                                <span class="text-2xl font-extrabold">,90</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-500 block mb-6">
+                                Pagou uma vez, é seu para sempre!
+                            </span>
+                        </div>
+
+                        <button onclick="openWhatsAppModal()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-black text-base py-4 px-6 rounded-2xl shadow-lg shadow-brand-500/30 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                            <span>Quero Meu App Agora</span>
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.863-9.736.001-2.599-1.01-5.048-2.85-6.892C16.638 2.131 14.2 1.12 11.62 1.12c-5.44 0-9.866 4.372-9.87 9.739 0 1.708.47 3.374 1.36 4.83l-.995 3.635 3.743-.974z"/></svg>
+                        </button>
+                        <p class="text-[11px] text-slate-400 mt-3">
+                            Atendimento direto no WhatsApp • Entrega rápida configurada
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: PERGUNTAS FREQUENTES (FAQ) -->
+    <section id="faq" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+                <span class="text-xs text-brand-600 font-extrabold tracking-widest uppercase block mb-2">Dúvidas Comuns</span>
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Perguntas Frequentes</h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button class="w-full text-left p-5 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-100 transition-colors" onclick="toggleFaq(1)">
+                        <span>Realmente não tem nenhuma mensalidade depois dos R$ 99,90?</span>
+                        <span id="faq-icon-1" class="text-brand-600 font-black text-xl">+</span>
+                    </button>
+                    <div id="faq-ans-1" class="hidden p-5 pt-0 text-sm text-slate-600 leading-relaxed">
+                        Exatamente! Você paga apenas R$ 99,90 uma única vez pela sua licença vitalícia e nunca mais paga mensalidades, anuidades ou taxas por aluno cadastrado.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button class="w-full text-left p-5 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-100 transition-colors" onclick="toggleFaq(2)">
+                        <span>Posso colocar meus próprios vídeos de exercícios e gerar treino em PDF?</span>
+                        <span id="faq-icon-2" class="text-brand-600 font-black text-xl">+</span>
+                    </button>
+                    <div id="faq-ans-2" class="hidden p-5 pt-0 text-sm text-slate-600 leading-relaxed">
+                        Sim! O sistema já vem com uma biblioteca ilustrada interativa e também possui a seção "Meus exercícios", onde você pode adicionar seus próprios treinos gravados em vídeo. Além disso, cada ficha pode ser baixada em PDF com 1 clique.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button class="w-full text-left p-5 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-100 transition-colors" onclick="toggleFaq(3)">
+                        <span>Como meus alunos instalam o aplicativo no celular?</span>
+                        <span id="faq-icon-3" class="text-brand-600 font-black text-xl">+</span>
+                    </button>
+                    <div id="faq-ans-3" class="hidden p-5 pt-0 text-sm text-slate-600 leading-relaxed">
+                        O app utiliza tecnologia PWA. Basta enviar o link exclusivo pelo WhatsApp (há um botão pronto no seu painel) e o aluno instala direto na tela inicial do Android ou iPhone com a sua logo e o nome do seu app.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button class="w-full text-left p-5 font-bold text-slate-900 flex justify-between items-center hover:bg-slate-100 transition-colors" onclick="toggleFaq(4)">
+                        <span>Preciso entender de programação para configurar minha logo e cores?</span>
+                        <span id="faq-icon-4" class="text-brand-600 font-black text-xl">+</span>
+                    </button>
+                    <div id="faq-ans-4" class="hidden p-5 pt-0 text-sm text-slate-600 leading-relaxed">
+                        Não! Nós entregamos o sistema pronto e você ainda conta com a aba "Personalizar app" dentro do painel para ajustar nome, logo e cores de forma simples e visual.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-500 text-slate-950 font-black flex items-center justify-center text-lg">
+                    P
+                </div>
+                <div>
+                    <span class="text-white font-bold block leading-none text-base">PersonalSeuSoftware</span>
+                    <span class="text-xs text-slate-400">Seu App de Treinos Vitalício</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <a href="https://wa.me/5593984351315" target="_blank" class="text-brand-400 hover:text-brand-300 font-semibold transition-colors">
+                    Suporte & Vendas WhatsApp: (93) 98435-1315
+                </a>
+                <p class="text-xs text-slate-500 mt-1">© 2026 PersonalSeuSoftware. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DO SIMULADOR INTERATIVO -->
+    <script>
+        const simRoot = document.getElementById('simulador');
+        const simPhoneScreen = document.getElementById('sim-phone-screen');
+        const simDesktop = document.getElementById('sim-desktop');
+        const simPhoneFrame = document.getElementById('sim-phone');
+        const simNameInput = document.getElementById('sim-prof-name');
+        const simCaption = document.getElementById('sim-caption');
+
+        let simMode = 'student';
+        let simStudentPage = 'home';
+        let simStudentTheme = 'dark';
+        let simPersonalPage = 'Visão geral';
+        let simSelectedWorkoutDay = 'Treino A';
+        let simLibTab = 'Biblioteca';
+        let simToast = '';
+
+        function simEscape(str) {
+            return String(str).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function getBrandName() {
+            return simEscape(simNameInput.value.trim() || 'Monteiro Fitness');
+        }
+
+        function simSetColor(hex) {
+            const n = hex.replace('#', '');
+            const r = parseInt(n.slice(0, 2), 16);
+            const g = parseInt(n.slice(2, 4), 16);
+            const b = parseInt(n.slice(4, 6), 16);
+            simRoot.style.setProperty('--sim-accent', hex);
+            simRoot.style.setProperty('--sim-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
+            simRoot.style.setProperty('--sim-dark', `rgb(${Math.round(r * 0.75)}, ${Math.round(g * 0.75)}, ${Math.round(b * 0.75)})`);
+
+            simRoot.querySelectorAll('.sim-swatch').forEach(btn => {
+                const active = btn.dataset.color === hex;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+
+            const pwaIcon = document.getElementById('pwa-app-icon');
+            if (pwaIcon) pwaIcon.style.backgroundColor = hex;
+        }
+
+        // Dados fictícios baseados fielmente nas prints enviadas
+        const workoutsData = {
+            'Treino A': [
+                { name: 'Abdominal 3/4', muscle: 'Abdômen', sets: '3x 15', rest: '45s', media: 'Imagem interativa' },
+                { name: 'Supino reto com halteres', muscle: 'Peitoral', sets: '4x 10', rest: '60s', media: 'Vídeo do Personal' },
+                { name: 'Puxada frontal aberta', muscle: 'Costas', sets: '4x 12', rest: '60s', media: 'Imagem interativa' },
+                { name: 'Agachamento livre', muscle: 'Pernas', sets: '4x 10', rest: '90s', media: 'Vídeo do Personal' }
+            ],
+            'Treino B': [
+                { name: 'Flexão lateral do tronco 45°', muscle: 'Abdômen', sets: '3x 15', rest: '45s', media: 'Imagem interativa' },
+                { name: 'Desenvolvimento com halteres', muscle: 'Ombros', sets: '3x 12', rest: '60s', media: 'Vídeo do Personal' },
+                { name: 'Cadeira extensora', muscle: 'Quadríceps', sets: '4x 12', rest: '60s', media: 'Imagem interativa' }
+            ]
+        };
+
+        const libraryExercises = [
+            { name: 'Caminhada / Corrida', sub: 'Com GPS pelo app', icon: '👟', type: 'GPS' },
+            { name: 'Bike / Pedalada', sub: 'Com GPS pelo app', icon: '🚲', type: 'GPS' },
+            { name: 'Abdominal 3/4', sub: 'Abdômen • Interativo', icon: '🏋️', type: 'Interativo' },
+            { name: 'Flexão lateral 45°', sub: 'Abdômen • Interativo', icon: '💪', type: 'Interativo' },
+            { name: 'Abdominal bicicleta', sub: 'Abdômen • Vídeo', icon: '🎬', type: 'Vídeo próprio' },
+            { name: 'Agachamento Guiado', sub: 'Pernas • Vídeo', icon: '📹', type: 'Vídeo próprio' }
+        ];
+
+        function renderStudentHeader() {
+            const brand = getBrandName();
+            const themeIcon = simStudentTheme === 'dark' ? '☀️' : '🌙';
+            return `
+                <div class="sim-app-header">
+                    <div class="sim-app-user">
+                        <div class="sim-app-avatar">R</div>
+                        <div>
+                            <span class="sim-app-brand-badge">${brand}</span>
+                            <span class="sim-app-greet">Boa tarde, Lucas</span>
+                        </div>
+                    </div>
+                    <div class="sim-app-actions">
+                        <button type="button" class="sim-icon-btn" data-toggle-theme="1" title="Alternar claro/escuro">${themeIcon}</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudentApp() {
+            simPhoneScreen.className = `sim-phone-screen theme-${simStudentTheme}`;
+            const toastHtml = simToast ? `<div class="sim-toast">✓ ${simEscape(simToast)}</div>` : '';
+
+            if (simStudentPage === 'home') {
+                simPhoneScreen.innerHTML = `
+                    <div class="sim-app-wrap">
+                        ${renderStudentHeader()}
+                        <h3 class="sim-hero-title">O que faremos hoje?</h3>
+
+                        <div class="sim-activity-grid">
+                            <button type="button" class="sim-card-run" data-student="run">
+                                <div class="sim-act-icon-box">👟</div>
+                                <span class="sim-act-title">Run</span>
+                                <span class="sim-act-sub">Corrida / caminhada</span>
+                            </button>
+                            <button type="button" class="sim-card-bike" data-student="bike">
+                                <div class="sim-act-icon-box">🚲</div>
+                                <span class="sim-act-title">Bike</span>
+                                <span class="sim-act-sub">Pedalada</span>
+                            </button>
+                        </div>
+
+                        <button type="button" class="sim-banner-soft" data-student="free">
+                            <div class="flex items-center gap-2.5">
+                                <div class="sim-banner-ico">🧘</div>
+                                <div>
+                                    <strong class="text-xs font-extrabold block">Atividade livre</strong>
+                                    <span class="text-[9px] opacity-75 block leading-tight">Academia, yoga, natação, funcional...</span>
+                                </div>
+                            </div>
+                            <span class="font-extrabold text-sm" style="color:var(--sim-accent)">+</span>
+                        </button>
+
+                        <button type="button" class="sim-banner-accent" data-student="workout">
+                            <div class="flex items-center gap-2.5">
+                                <div class="sim-banner-ico">🏋️</div>
+                                <div>
+                                    <strong class="text-xs font-extrabold block">Meu treino</strong>
+                                    <span class="text-[9px] text-white/90 block leading-tight">Exercícios, séries e vídeos do seu personal</span>
+                                </div>
+                            </div>
+                            <span class="font-bold text-sm">›</span>
+                        </button>
+
+                        <div class="sim-week-card">
+                            <div class="flex items-center justify-between">
+                                <strong class="text-[11px] font-extrabold">Esta semana</strong>
+                                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--sim-soft);color:var(--sim-accent)">Semana</span>
+                            </div>
+                            <div class="sim-week-metrics">
+                                <div><small>Atividades</small><strong>7</strong></div>
+                                <div><small>Distância</small><strong>16,5 <span class="text-[10px] font-normal">km</span></strong></div>
+                                <div><small>Tempo</small><strong>4h32</strong></div>
+                            </div>
+                            <div class="text-[9px] opacity-80 flex items-center justify-between pt-1 border-t border-slate-500/20">
+                                <span>👟 16,5 km</span>
+                                <span>🚲 0,0 km</span>
+                                <span>⚡ 3 outras</span>
+                            </div>
+                            <div class="text-[9px] opacity-80 mt-1">🚶 16.337 passos</div>
+                        </div>
+
+                        <div class="sim-bottom-tiles">
+                            <button type="button" class="sim-mini-tile" data-student="history">
+                                <span>📅 Histórico</span>
+                                <span>›</span>
+                            </button>
+                            <button type="button" class="sim-mini-tile" data-student="records">
+                                <span>🏆 Recordes</span>
+                                <span>›</span>
+                            </button>
+                        </div>
+
+                        <button type="button" class="sim-mini-tile w-full" data-student="rooms">
+                            <span>👥 Salas/turmas com amigos · ranking</span>
+                            <span>›</span>
+                        </button>
+                        ${toastHtml}
+                    </div>
+                    ${renderPhoneBar('home')}
+                `;
+                simCaption.textContent = 'Toque em "Meu treino", "Run", "Histórico", "Recordes" ou alterne claro/escuro (☀️/🌙).';
+            } else if (simStudentPage === 'workout') {
+                const list = workoutsData[simSelectedWorkoutDay] || workoutsData['Treino A'];
+                simPhoneScreen.innerHTML = `
+                    <div class="sim-app-wrap">
+                        <button type="button" class="text-[10px] font-extrabold mb-3 block" style="color:var(--sim-accent)" data-student="home">← Voltar ao início</button>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-extrabold">Meu Treino</h3>
+                            <button type="button" class="text-[9px] font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400" data-demo="PDF do treino gerado com sucesso!">📄 Baixar PDF</button>
+                        </div>
+                        <div class="flex gap-1.5 mb-3">
+                            ${Object.keys(workoutsData).map(day => `
+                                <button type="button" class="px-3 py-1.5 rounded-lg text-[10px] font-extrabold ${simSelectedWorkoutDay === day ? 'text-white' : 'opacity-65'}" style="${simSelectedWorkoutDay === day ? 'background:var(--sim-accent)' : 'background:rgba(148,163,184,0.15)'}" data-wday="${day}">${day}</button>
+                            `).join('')}
+                        </div>
+                        ${list.map(ex => `
+                            <div class="sim-detail-box rounded-xl p-2.5 mb-2 border border-slate-500/20">
+                                <div class="flex items-center justify-between">
+                                    <strong class="text-[11px] font-extrabold">${ex.name}</strong>
+                                    <span class="text-[8px] font-bold px-1.5 py-0.5 rounded" style="background:var(--sim-soft);color:var(--sim-accent)">${ex.media}</span>
+                                </div>
+                                <div class="text-[9px] opacity-75 mt-1 flex justify-between">
+                                    <span>${ex.muscle}</span>
+                                    <span>${ex.sets} • Descanso ${ex.rest}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                        <button type="button" class="w-full py-2.5 rounded-xl text-[11px] font-extrabold text-white mt-2" style="background:var(--sim-accent)" data-demo="Treino concluído e enviado ao Personal!">✓ Concluir Treino</button>
+                        ${toastHtml}
+                    </div>
+                    ${renderPhoneBar('workout')}
+                `;
+            } else if (simStudentPage === 'history') {
+                simPhoneScreen.innerHTML = `
+                    <div class="sim-app-wrap">
+                        <button type="button" class="text-[10px] font-extrabold mb-3 block" style="color:var(--sim-accent)" data-student="home">← Voltar ao início</button>
+                        <h3 class="text-lg font-extrabold mb-2">Histórico · Dezembro</h3>
+                        <div class="sim-detail-box rounded-2xl p-3 mb-3 border border-slate-500/20">
+                            <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold opacity-60 mb-1.5">
+                                <span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold">
+                                <span></span><span>1</span>
+                                <span class="rounded-full py-1 text-white bg-orange-500">2</span>
+                                <span class="rounded-full py-1 text-white bg-orange-500">3</span>
+                                <span class="rounded-full py-1 text-white bg-orange-500">4</span>
+                                <span>5</span>
+                                <span class="rounded-full py-1 text-white" style="background:var(--sim-accent)">6</span>
+                            </div>
+                            <div class="text-[9px] mt-3 pt-2 border-t border-slate-500/20 flex justify-between">
+                                <span>No mês: <strong>6 atividades · 10,9 km</strong></span>
+                                <span style="color:var(--sim-accent)" class="font-bold">Acumulado</span>
+                            </div>
+                        </div>
+                        <div class="sim-detail-box rounded-xl p-3 border border-slate-500/20">
+                            <strong class="text-xs block">⚡ Treino: Treino A</strong>
+                            <span class="text-[9px] opacity-75">45min · 6 de dez. · 7/7 exercícios</span>
+                        </div>
+                    </div>
+                    ${renderPhoneBar('history')}
+                `;
+            } else if (simStudentPage === 'records') {
+                simPhoneScreen.innerHTML = `
+                    <div class="sim-app-wrap">
+                        <button type="button" class="text-[10px] font-extrabold mb-3 block" style="color:var(--sim-accent)" data-student="home">← Voltar ao início</button>
+                        <h3 class="text-lg font-extrabold mb-3">🏆 Recordes pessoais</h3>
+                        ${[
+                            ['1 km', 'Você fez 1 km em 5min26s', '05:26', '5:26 /km'],
+                            ['5 km', 'Você fez 5 km em 32min59s', '32:59', '6:36 /km'],
+                            ['Maior distância', 'Seu treino mais longo', '6,89 km', 'Recorde']
+                        ].map(r => `
+                            <div class="sim-detail-box rounded-xl p-3 mb-2 border border-slate-500/20 flex items-center justify-between">
+                                <div>
+                                    <strong class="text-xs block">${r[0]}</strong>
+                                    <span class="text-[9px] opacity-75">${r[1]}</span>
+                                </div>
+                                <div class="text-right">
+                                    <strong class="text-xs block" style="color:var(--sim-accent)">${r[2]}</strong>
+                                    <span class="text-[8px] opacity-65">${r[3]}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${renderPhoneBar('records')}
+                `;
+            } else if (simStudentPage === 'rooms') {
+                simPhoneScreen.innerHTML = `
+                    <div class="sim-app-wrap">
+                        <button type="button" class="text-[10px] font-extrabold mb-3 block" style="color:var(--sim-accent)" data-student="home">← Voltar ao início</button>
+                        <h3 class="text-lg font-extrabold mb-2">Salas e Turmas</h3>
+                        <div class="rounded-2xl p-3 mb-3" style="background:var(--sim-soft)">
+                            <strong class="text-xs block mb-1">Treine junto com os amigos</strong>
+                            <p class="text-[9px] opacity-80 leading-relaxed">Entre com o código da turma do seu personal e participe do ranking e chat.</p>
+                        </div>
+                        <div class="sim-detail-box rounded-xl p-3 mb-2 border border-slate-500/20">
+                            <span class="text-[8px] uppercase font-bold opacity-60">Desafio Ativo</span>
+                            <strong class="text-xs block">🏆 30km semanal</strong>
+                            <span class="text-[9px]" style="color:var(--sim-accent)">1º Lucas Ferreira · 16,5 km</span>
+                        </div>
+                        <div class="sim-detail-box rounded-xl p-3 border border-slate-500/20">
+                            <strong class="text-xs block">Turma Performance</strong>
+                            <span class="text-[9px] opacity-75">Turma do Personal · Ranking ativo</span>
+                        </div>
+                    </div>
+                    ${renderPhoneBar('rooms')}
+                `;
+            } else {
+                const title = simStudentPage === 'run' ? '👟 Corrida / Caminhada GPS' : simStudentPage === 'bike' ? '🚲 Pedalada GPS' : '🧘 Registrar Atividade Livre';
+                simPhoneScreen.innerHTML = `
+                    <div class="sim-app-wrap">
+                        <button type="button" class="text-[10px] font-extrabold mb-3 block" style="color:var(--sim-accent)" data-student="home">← Voltar ao início</button>
+                        <h3 class="text-base font-extrabold mb-3">${title}</h3>
+                        <div class="sim-detail-box rounded-2xl p-4 text-center border border-slate-500/20">
+                            <span class="text-[10px] uppercase opacity-65 block">Cronômetro GPS</span>
+                            <strong class="text-3xl font-black block my-2">00:32:15</strong>
+                            <div class="grid grid-cols-2 gap-2 text-xs my-3 pt-2 border-t border-slate-500/20">
+                                <div><small class="text-[9px] opacity-65 block">Distância</small><strong>5,20 km</strong></div>
+                                <div><small class="text-[9px] opacity-65 block">Pace Médio</small><strong>6:12 /km</strong></div>
+                            </div>
+                            <button type="button" class="w-full py-2.5 rounded-xl text-[11px] font-extrabold text-white" style="background:var(--sim-accent)" data-demo="Atividade salva no histórico e ranking!">Salvar Atividade</button>
+                        </div>
+                        ${toastHtml}
+                    </div>
+                    ${renderPhoneBar('home')}
+                `;
+            }
+        }
+
+        function renderPhoneBar(activeTab) {
+            return `
+                <div class="sim-phonebar">
+                    <button type="button" class="${activeTab === 'home' ? 'active' : ''}" data-student="home">⌂ Início</button>
+                    <button type="button" class="${activeTab === 'workout' ? 'active' : ''}" data-student="workout">🏋️ Treino</button>
+                    <button type="button" class="${activeTab === 'history' ? 'active' : ''}" data-student="history">📅 Histórico</button>
+                    <button type="button" class="${activeTab === 'rooms' ? 'active' : ''}" data-student="rooms">🏆 Turmas</button>
+                </div>
+            `;
+        }
+
+        // Renderização do Painel Web do Personal (Baseado nas imagens reais enviadas)
+        const personalMenu = [
+            { id: 'Visão geral', icon: '⊞' },
+            { id: 'Alunos', icon: '👥' },
+            { id: 'Ranking', icon: '📊' },
+            { id: 'Turmas', icon: '🏅' },
+            { id: 'Desafios', icon: '🚩' },
+            { id: 'Mensagens', icon: '💬' },
+            { id: 'Treinos', icon: '🏋️' },
+            { id: 'Enviar o app', icon: '➤' },
+            { id: 'Personalizar app', icon: '🎨' }
+        ];
+
+        function renderPersonalPanel() {
+            const brand = getBrandName();
+            document.querySelectorAll('.sim-prof-text').forEach(el => el.textContent = brand);
+
+            document.getElementById('sim-sidebar').innerHTML = `
+                <div class="sim-brand-sub">PERSONAL TRAINER</div>
+                <h3>${brand}</h3>
+                ${personalMenu.map(item => `
+                    <button type="button" class="sim-nav-item ${simPersonalPage === item.id ? 'active' : ''}" data-personal="${item.id}">
+                        <span>${item.icon}</span>
+                        <span>${item.id}</span>
+                    </button>
+                `).join('')}
+                <div class="sim-nav-title">TURMAS</div>
+                <div class="sim-turma-pill"><span>●</span> Todas</div>
+                <div class="sim-turma-pill"><span class="text-orange-400">●</span> Turma Corrida</div>
+            `;
+
+            const ws = document.getElementById('sim-workspace');
+            const toastHtml = simToast ? `<div class="sim-toast">✓ ${simEscape(simToast)}</div>` : '';
+
+            if (simPersonalPage === 'Visão geral') {
+                ws.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <span class="sim-ws-greet">Boa tarde, Treinador</span>
+                            <h3 class="sim-ws-title !mb-0">Como está a turma esta semana?</h3>
+                        </div>
+                        <button type="button" class="sim-btn-outline" data-demo="Relatório semanal exportado!">↓ Relatório</button>
+                    </div>
+
+                    <div class="sim-kpi-grid">
+                        <div class="sim-kpi"><span>Alunos Ativos</span><strong>14 / 18</strong><small>78% treinaram</small></div>
+                        <div class="sim-kpi"><span>Atividades</span><strong>32</strong><small>+18% vs anterior</small></div>
+                        <div class="sim-kpi"><span>Distância Total</span><strong>84,6 km</strong><small>Run 62km · Bike 22km</small></div>
+                    </div>
+
+                    <div class="sim-d-card">
+                        <div class="sim-d-card-head">
+                            <span>Volume da turma por dia</span>
+                            <span class="sim-badge">84,6 km</span>
+                        </div>
+                        <div class="sim-bars">
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:68%"></div><span>Seg</span></div>
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:35%"></div><span>Ter</span></div>
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:82%"></div><span>Qua</span></div>
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:45%"></div><span>Qui</span></div>
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:74%"></div><span>Sex</span></div>
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:52%"></div><span>Sáb</span></div>
+                            <div class="sim-bar-col"><div class="sim-bar-fill" style="height:30%;background:var(--sim-accent)"></div><span>Hoje</span></div>
+                        </div>
+                    </div>
+
+                    <div class="sim-d-card">
+                        <div class="sim-d-card-head">
+                            <span>Treinos registrados & Atenção</span>
+                            <span class="text-[9px] text-emerald-400">Percepção: Moderado</span>
+                        </div>
+                        <div class="sim-d-row">
+                            <span><strong>Lucas Ferreira</strong> · Treino A (7/7 exerc.)</span>
+                            <span class="sim-badge">Hoje, 12:07</span>
+                        </div>
+                        <div class="sim-d-row">
+                            <span><strong>Mariana Costa</strong> · Sem atividades há 11 dias</span>
+                            <button type="button" class="sim-btn-outline" data-personal="Mensagens">Cobrar 💬</button>
+                        </div>
+                    </div>
+                    ${toastHtml}
+                `;
+            } else if (simPersonalPage === 'Treinos') {
+                ws.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <span class="sim-ws-greet">Prescrição & Biblioteca</span>
+                            <h3 class="sim-ws-title !mb-0">Treinos · Lucas Ferreira</h3>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button type="button" class="sim-btn-outline" data-demo="Ficha de treino exportada em PDF!">📄 PDF</button>
+                            <button type="button" class="sim-btn-primary" data-demo="Treino salvo e enviado ao app do aluno!">💾 Salvar</button>
+                        </div>
+                    </div>
+
+                    <div class="sim-d-card">
+                        <div class="sim-d-card-head">
+                            <span>Biblioteca de Exercícios & Seus Vídeos</span>
+                            <div class="flex gap-1">
+                                <button type="button" class="sim-btn-outline !py-1 !px-2" data-libtab="Biblioteca">Interativos</button>
+                                <button type="button" class="sim-btn-outline !py-1 !px-2" data-libtab="Meus vídeos">Meus Vídeos</button>
+                            </div>
+                        </div>
+                        <p class="text-[9px] text-slate-400 mb-2">
+                            ${simLibTab === 'Biblioteca' ? 'Mostrando exercícios ilustrados interativos + GPS:' : 'Mostrando seus vídeos personalizados gravados:'}
+                        </p>
+                        <div class="sim-lib-grid">
+                            ${libraryExercises.map(ex => `
+                                <div class="sim-lib-item">
+                                    <div class="sim-lib-thumb">
+                                        <span>${ex.icon}</span>
+                                        <span class="sim-lib-tag">${ex.type}</span>
+                                    </div>
+                                    <strong class="text-[10px] text-white leading-tight">${ex.name}</strong>
+                                    <span class="text-[8px] text-slate-400">${ex.sub}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button type="button" class="sim-btn-primary mt-3 w-full justify-center" data-demo="Upload de vídeo personalizado aberto!">+ Subir Meu Vídeo de Exercício</button>
+                    </div>
+                    ${toastHtml}
+                `;
+            } else if (simPersonalPage === 'Alunos') {
+                ws.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="sim-ws-title !mb-0">Alunos (18)</h3>
+                        <button type="button" class="sim-btn-primary" data-demo="Novo aluno cadastrado!">+ Cadastrar aluno</button>
+                    </div>
+                    <div class="sim-d-card">
+                        ${[
+                            ['Lucas Ferreira', 'Treino A · Hoje, 12:07', '16,4 km', 'Ativo'],
+                            ['Mariana Costa', 'Livre · 24/11', '0,0 km', 'Atenção'],
+                            ['Flávio Neves', 'Sem atividade recente', '0,0 km', 'Inativo'],
+                            ['Camila Rocha', 'Treino B · Ontem', '12,1 km', 'Ativo']
+                        ].map(a => `
+                            <div class="sim-d-row">
+                                <div><strong class="text-white block">${a[0]}</strong><span class="text-[9px] text-slate-400">${a[1]}</span></div>
+                                <div class="text-right"><span class="text-[9px] block mb-0.5">${a[2]}</span><span class="sim-badge">${a[3]}</span></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${toastHtml}
+                `;
+            } else if (simPersonalPage === 'Ranking') {
+                ws.innerHTML = `
+                    <h3 class="sim-ws-title">Ranking da Turma</h3>
+                    <div class="sim-d-card">
+                        <div class="grid grid-cols-3 gap-2 text-center my-2">
+                            <div class="bg-slate-800/70 p-2.5 rounded-xl"><span class="text-xs font-bold block">2º</span><strong class="text-[10px]">Camila</strong><span class="text-[9px] text-slate-400 block">12,1 km</span></div>
+                            <div class="p-3 rounded-xl border" style="background:var(--sim-soft);border-color:var(--sim-accent)"><span class="text-sm font-black block" style="color:var(--sim-accent)">1º 🏆</span><strong class="text-xs text-white">Lucas</strong><span class="text-[10px] font-bold block" style="color:var(--sim-accent)">16,4 km</span></div>
+                            <div class="bg-slate-800/70 p-2.5 rounded-xl"><span class="text-xs font-bold block">3º</span><strong class="text-[10px]">Rafael</strong><span class="text-[9px] text-slate-400 block">8,5 km</span></div>
+                        </div>
+                    </div>
+                `;
+            } else if (simPersonalPage === 'Turmas') {
+                ws.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="sim-ws-title !mb-0">Turmas & Grupos</h3>
+                        <button type="button" class="sim-btn-primary" data-demo="Nova turma criada com código!"> + Nova turma</button>
+                    </div>
+                    <div class="sim-d-card">
+                        <div class="sim-d-row">
+                            <div><strong class="text-white block">Turma Corrida & Funcional</strong><span class="text-[9px] text-slate-400">8 alunos · Código: <strong style="color:var(--sim-accent)">XA5AKR</strong></span></div>
+                            <span class="sim-badge">Copiar código</span>
+                        </div>
+                        <div class="sim-d-row">
+                            <div><strong class="text-white block">Consultoria Online VIP</strong><span class="text-[9px] text-slate-400">10 alunos · Código: <strong style="color:var(--sim-accent)">SW3QDJ</strong></span></div>
+                            <span class="sim-badge">Copiar código</span>
+                        </div>
+                    </div>
+                    ${toastHtml}
+                `;
+            } else if (simPersonalPage === 'Desafios') {
+                ws.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="sim-ws-title !mb-0">Desafios</h3>
+                        <button type="button" class="sim-btn-primary" data-demo="Novo desafio criado!">+ Novo desafio</button>
+                    </div>
+                    <div class="sim-d-card">
+                        <strong class="text-xs text-white block">🏁 30km Semanal</strong>
+                        <p class="text-[9px] text-slate-400 mt-1">Corrida / caminhada · Alvo 30,0 km</p>
+                        <div class="sim-d-row mt-2">
+                            <span>1º Lucas Ferreira</span>
+                            <span class="sim-badge">51,8 km concluídos</span>
+                        </div>
+                    </div>
+                    ${toastHtml}
+                `;
+            } else if (simPersonalPage === 'Enviar o app') {
+                ws.innerHTML = `
+                    <h3 class="sim-ws-title">Enviar o App (PWA)</h3>
+                    <div class="sim-d-card">
+                        <span class="text-[9px] uppercase font-bold text-slate-400">Link exclusivo do seu aplicativo</span>
+                        <div class="bg-slate-900 border border-slate-700 rounded-lg p-2.5 my-2 font-mono text-[10px]" style="color:var(--sim-accent)">
+                            https://${brand.toLowerCase().replace(/[^a-z0-9]/g, '') || 'seupersonal'}.web.app
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" class="sim-btn-outline" data-demo="Link copiado!">📋 Copiar convite</button>
+                            <button type="button" class="sim-btn-primary" data-demo="Abrindo WhatsApp para envio!">💬 Enviar pelo WhatsApp</button>
+                        </div>
+                    </div>
+                    ${toastHtml}
+                `;
+            } else {
+                ws.innerHTML = `
+                    <h3 class="sim-ws-title">${simEscape(simPersonalPage)}</h3>
+                    <div class="sim-d-card">
+                        <strong class="text-xs text-white block mb-1">Identidade Visual & Comunicação</strong>
+                        <p class="text-[10px] text-slate-400 leading-relaxed mb-3">
+                            Personalize o nome do aplicativo (<strong>${brand}</strong>), envie sua logotipo e defina as cores principais que aparecem no celular do aluno.
+                        </p>
+                        <button type="button" class="sim-btn-primary" data-demo="Alterações salvas no app do aluno!">Salvar Personalização</button>
+                    </div>
+                    ${toastHtml}
+                `;
+            }
+            simCaption.textContent = 'Navegue pelo menu lateral: veja Treinos (PDF + Vídeos), Visão Geral, Ranking, Turmas e Enviar o App.';
+        }
+
+        function simRender() {
+            if (simMode === 'student') {
+                renderStudentApp();
+            } else {
+                renderPersonalPanel();
+            }
+        }
+
+        simRoot.addEventListener('click', e => {
+            const swatch = e.target.closest('[data-color]');
+            if (swatch) {
+                simSetColor(swatch.dataset.color);
+                return;
+            }
+
+            const modeBtn = e.target.closest('[data-mode]');
+            if (modeBtn) {
+                simMode = modeBtn.dataset.mode;
+                simPhoneFrame.classList.toggle('hidden', simMode !== 'student');
+                simDesktop.classList.toggle('hidden', simMode !== 'personal');
+                simRoot.querySelectorAll('[data-mode]').forEach(b => {
+                    const active = b === modeBtn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+                simToast = '';
+                simRender();
+                return;
+            }
+
+            const themeBtn = e.target.closest('[data-toggle-theme]');
+            if (themeBtn) {
+                simStudentTheme = simStudentTheme === 'dark' ? 'light' : 'dark';
+                simRender();
+                return;
+            }
+
+            const studentBtn = e.target.closest('[data-student]');
+            if (studentBtn) {
+                simStudentPage = studentBtn.dataset.student;
+                simToast = '';
+                renderStudentApp();
+                return;
+            }
+
+            const wDayBtn = e.target.closest('[data-wday]');
+            if (wDayBtn) {
+                simSelectedWorkoutDay = wDayBtn.dataset.wday;
+                simToast = '';
+                renderStudentApp();
+                return;
+            }
+
+            const personalBtn = e.target.closest('[data-personal]');
+            if (personalBtn) {
+                simPersonalPage = personalBtn.dataset.personal;
+                simToast = '';
+                renderPersonalPanel();
+                return;
+            }
+
+            const libTabBtn = e.target.closest('[data-libtab]');
+            if (libTabBtn) {
+                simLibTab = libTabBtn.dataset.libtab;
+                renderPersonalPanel();
+                return;
+            }
+
+            const demoBtn = e.target.closest('[data-demo]');
+            if (demoBtn) {
+                simToast = demoBtn.dataset.demo;
+                simRender();
+            }
+        });
+
+        simNameInput.addEventListener('input', () => {
+            simRender();
+            const pwaNameEl = document.getElementById('pwa-app-name');
+            if (pwaNameEl) {
+                pwaNameEl.textContent = simNameInput.value.trim() || 'Monteiro Fitness';
+            }
+        });
+
+        // Inicialização
+        simSetColor('#10b981');
+        simRender();
+
+        function toggleFaq(index) {
+            const ans = document.getElementById(`faq-ans-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.innerText = '−';
+            } else {
+                ans.classList.add('hidden');
+                icon.innerText = '+';
+            }
+        }
+
+        function openWhatsAppModal() {
+            const appName = simNameInput.value.trim();
+            const customNote = appName ? ` (pensei no nome "${appName}")` : '';
+            const message = `Olá! Vi o PersonalSeuSoftware no site e quero adquirir minha licença vitalícia por R$ 99,90 (sem mensalidades)${customNote}. Como funciona?`;
+            window.open(`https://wa.me/5593984351315?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
